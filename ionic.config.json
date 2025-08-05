@@ -1,0 +1,7 @@
+{
+  "name": "blackjack-puzzle",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}
