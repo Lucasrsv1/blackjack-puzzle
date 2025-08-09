@@ -1,0 +1,9 @@
+<div class="hand-container">
+	@for (card of hand().cards(); track $index) {
+		<app-card [card]="card"></app-card>
+	}
+
+	<ion-badge color="light">
+		{{ hand().handValue().total.toString().padStart(2, "0") }} {{ hand().handValue().soft ? "S" : "" }}
+	</ion-badge>
+</div>

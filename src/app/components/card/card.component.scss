@@ -1,0 +1,33 @@
+.spades, .clubs {
+	color: #050608;
+}
+
+.hearts, .diamonds {
+	color: #D81E15;
+}
+
+.card {
+	padding: 0.5em;
+	padding-right: 1.5em;
+	border-radius: 0.5em;
+	margin-left: -1em;
+	background: #F3F2EC;
+	box-shadow: 0 0 5px 3px rgba(0, 0, 0, 0.3);
+}
+
+.card-content {
+	text-align: center;
+}
+
+ion-text {
+	font-size: 1.75em;
+	font-weight: bold;
+	font-family: "Arial Rounded MT Bold", Arial, sans-serif;
+	display: inline-block;
+	height: 1.5em;
+}
+
+ion-img {
+	width: 3.125em;
+	height: 3.125em;
+}

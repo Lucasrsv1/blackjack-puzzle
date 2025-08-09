@@ -1,0 +1,55 @@
+ion-card {
+	--background: #015A20;
+	padding-top: 24px;
+	margin: 4px;
+	font-size: inherit;
+	height: calc(100% - 8px);
+
+	&.victory {
+		border: 4px solid rgb(45, 213, 91);
+		box-shadow: 0 0 4px 3px rgba(45, 213, 91, 0.4);
+	}
+
+	&.draw {
+		border: 4px solid rgb(255, 196, 9);
+		box-shadow: 0 0 4px 3px rgba(255, 196, 9, 0.4);
+	}
+
+	&.loss {
+		border: 4px solid rgb(197, 0, 15);
+		box-shadow: 0 0 4px 3px rgba(197, 0, 15, 0.3);
+	}
+}
+
+ion-list {
+	padding-top: 0;
+}
+
+ion-item {
+	--padding-start: 0;
+	--inner-padding-end: 0;
+}
+
+ion-list, ion-item {
+	color: white;
+	background: transparent;
+
+	--color: white;
+	--background: transparent;
+}
+
+ion-text {
+	width: 100%;
+	text-align: center;
+	display: inline-block;
+	margin-bottom: 8px;
+}
+
+ion-toggle, ion-text {
+	font-size: 18px;
+}
+
+.toggle-container {
+	text-align: center;
+	margin-bottom: 8px;
+}

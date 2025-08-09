@@ -59,6 +59,7 @@ export default [
 				type: "attribute"
 			}],
 			"@angular-eslint/no-empty-lifecycle-method": "off",
+			"@angular-eslint/prefer-inject": "off",
 			"no-underscore-dangle": ["warn", { allowAfterThis: true }]
 		}
 	},

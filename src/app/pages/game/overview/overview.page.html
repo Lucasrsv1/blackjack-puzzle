@@ -1,13 +1,7 @@
-<ion-header [translucent]="true">
-	<ion-toolbar>
-		<ion-title>Overview</ion-title>
-	</ion-toolbar>
-</ion-header>
-
-<ion-content [fullscreen]="true">
-	<ion-header collapse="condense">
-		<ion-toolbar>
-			<ion-title size="large">Overview</ion-title>
-		</ion-toolbar>
-	</ion-header>
+<ion-content>
+	<form class="flex" [formGroup]="form">
+		@for (round of rounds; track $index) {
+			<app-round [round]="round" [formControlName]="`round-${$index}`"></app-round>
+		}
+	</form>
 </ion-content>
