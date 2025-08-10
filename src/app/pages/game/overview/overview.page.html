@@ -1,3 +1,45 @@
+<ion-header>
+	<ion-toolbar>
+		<ion-buttons slot="start">
+			<ion-text id="score">{{ score }} / 0</ion-text>
+		</ion-buttons>
+
+		<ion-buttons slot="secondary">
+			<ion-text color="success">
+				<ion-icon name="checkmark-circle-outline"></ion-icon>
+				{{ victories }}
+			</ion-text>
+			<ion-text color="warning">
+				<ion-icon name="remove-circle-outline"></ion-icon>
+				{{ draws }}
+			</ion-text>
+			<ion-text color="danger">
+				<ion-icon name="close-circle-outline"></ion-icon>
+				{{ losses }}
+			</ion-text>
+		</ion-buttons>
+
+		<ion-buttons slot="primary">
+			<ion-button id="options">
+				<ion-icon slot="icon-only" ios="ellipsis-horizontal" md="ellipsis-vertical"></ion-icon>
+			</ion-button>
+
+			<ion-popover trigger="options" triggerAction="click" showBackdrop="false">
+				<ng-template>
+					<ion-list lines="none">
+						<ion-item button (click)="setHitSoft(true)">Hit soft in all rounds</ion-item>
+						<ion-item button (click)="setHitSoft(false)">Don't hit soft in all rounds</ion-item>
+						<ion-item button>Set stand for all rounds</ion-item>
+						<ion-item button>
+							<ion-text color="danger">Quit puzzle</ion-text>
+						</ion-item>
+					</ion-list>
+				</ng-template>
+			</ion-popover>
+		</ion-buttons>
+	</ion-toolbar>
+</ion-header>
+
 <ion-content>
 	<form class="flex" [formGroup]="form">
 		@for (round of rounds; track $index) {

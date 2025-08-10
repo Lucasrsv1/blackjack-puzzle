@@ -26,8 +26,8 @@ export class PuzzleService {
 			// Apply player's actions
 			while (
 				playerHand.handValue().total < 21 && (
-					playerHand.handValue().total < roundSettings.stand
-					|| (playerHand.handValue().total === roundSettings.stand && playerHand.handValue().soft && roundSettings.hitSoft)
+					(playerHand.handValue().soft && roundSettings.hitSoft)
+					|| (playerHand.handValue().total < roundSettings.stand)
 				)
 			)
 				playerHand.add(cards.pop()!);

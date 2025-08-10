@@ -28,6 +28,16 @@ ion-list {
 ion-item {
 	--padding-start: 0;
 	--inner-padding-end: 0;
+	--min-height: auto;
+	margin-bottom: 8px;
+
+	ion-button:first-child {
+		margin-left: auto;
+	}
+
+	ion-button:last-child {
+		margin-right: auto;
+	}
 }
 
 ion-list, ion-item {
@@ -39,10 +49,12 @@ ion-list, ion-item {
 }
 
 ion-text {
-	width: 100%;
 	text-align: center;
 	display: inline-block;
-	margin-bottom: 8px;
+}
+
+ion-button {
+	margin: 0 8px;
 }
 
 ion-toggle, ion-text {

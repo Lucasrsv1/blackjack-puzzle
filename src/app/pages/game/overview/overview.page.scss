@@ -6,7 +6,7 @@
 
 app-round {
 	width: 100%;
-	font-size: 10px;
+	font-size: 9px;
 	display: block;
 
 	@media (min-width: 410px) {
@@ -32,4 +32,32 @@ app-round {
 	@media (min-width: 1400px) {
 		width: 14.28%;
 	}
+}
+
+ion-content::part(scroll) {
+	overflow-y: auto;
+}
+
+ion-buttons ion-text {
+	font-size: 20px;
+	display: flex;
+	align-items: center;
+	margin-left: 12px;
+
+	&[color="success"] {
+		color: #22AA46;
+	}
+
+	&[color="warning"] {
+		color: #D1A000;
+	}
+
+	ion-icon {
+		margin-right: 2px;
+		font-size: 28px;
+	}
+}
+
+#score {
+	font-weight: bold;
 }
