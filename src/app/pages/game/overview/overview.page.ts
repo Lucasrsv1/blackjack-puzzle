@@ -8,12 +8,14 @@ import { IonButton, IonButtons, IonContent, IonHeader, IonIcon, IonItem, IonList
 import { debounceTime, Subscription } from "rxjs";
 
 import { Card } from "src/app/models/card";
+import { IAlternativeStats } from "src/app/models/solver";
 import { IRoundSettings, Round, RoundResult } from "src/app/models/round";
 
 import { RoundComponent } from "src/app/components/round/round.component";
 
 import { DecksService } from "src/app/services/decks/decks.service";
 import { PuzzleService } from "src/app/services/puzzle/puzzle.service";
+import { SolverService } from "src/app/services/solver/solver.service";
 
 @Component({
 	selector: "app-overview",
@@ -41,6 +43,7 @@ export class OverviewPage implements OnDestroy {
 	public draws: number = 0;
 	public losses: number = 0;
 	public victories: number = 0;
+	public solution: IAlternativeStats;
 
 	public form: FormGroup;
 	public defaultRound: IRoundSettings = {
@@ -54,12 +57,15 @@ export class OverviewPage implements OnDestroy {
 	constructor (
 		private readonly formBuilder: FormBuilder,
 		private readonly decksService: DecksService,
-		private readonly puzzleService: PuzzleService
+		private readonly puzzleService: PuzzleService,
+		private readonly solverService: SolverService
 	) {
 		addIcons({ checkmarkCircleOutline, closeCircleOutline, ellipsisHorizontal, ellipsisVertical, removeCircleOutline });
 
 		this.form = this.formBuilder.group({});
-		this.cards = this.decksService.getShuffledCards(4);
+		this.cards = this.decksService.getShuffledCards(2);
+		this.solution = this.solverService.solve(this.cards);
+		console.log(this.solution);
 
 		this.updatePuzzle();
 		this.subscription = this.form.valueChanges

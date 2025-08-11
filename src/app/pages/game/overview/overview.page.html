@@ -1,7 +1,7 @@
 <ion-header>
 	<ion-toolbar>
 		<ion-buttons slot="start">
-			<ion-text id="score">{{ score }} / 0</ion-text>
+			<ion-text id="score" [color]="score === solution.balance ? 'success' : ''">{{ score }} / {{ solution.balance }}</ion-text>
 		</ion-buttons>
 
 		<ion-buttons slot="secondary">

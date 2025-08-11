@@ -13,15 +13,15 @@ export class PuzzleService {
 		const rounds: Round[] = [];
 
 		let roundIndex = 0;
-		while (cards.length > 60) {
+		while (cards.length >= 60) {
 			const dealerHand: Hand = new Hand([]);
 			const playerHand: Hand = new Hand([]);
 			const roundSettings = formValues[`round-${roundIndex}`] || defaultRound;
 
-			playerHand.add(cards.pop()!);
-			dealerHand.add(cards.pop()!);
-			playerHand.add(cards.pop()!);
-			dealerHand.add(cards.pop()!);
+			playerHand.add(cards.shift()!);
+			dealerHand.add(cards.shift()!);
+			playerHand.add(cards.shift()!);
+			dealerHand.add(cards.shift()!);
 
 			// Apply player's actions
 			while (
@@ -30,7 +30,7 @@ export class PuzzleService {
 					|| (playerHand.handValue().total < roundSettings.stand)
 				)
 			)
-				playerHand.add(cards.pop()!);
+				playerHand.add(cards.shift()!);
 
 			if (playerHand.handValue().total < 21) {
 				// Apply dealer's actions
@@ -38,7 +38,7 @@ export class PuzzleService {
 					dealerHand.handValue().total < 17
 					|| (dealerHand.handValue().total === 17 && dealerHand.handValue().soft)
 				)
-					dealerHand.add(cards.pop()!);
+					dealerHand.add(cards.shift()!);
 			}
 
 			roundIndex++;

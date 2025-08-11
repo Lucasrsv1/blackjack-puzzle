@@ -33,4 +33,8 @@ export class Hand {
 	public add (card: Card): void {
 		this.cards.update(value => value.concat([card]));
 	}
+
+	public clone (): Hand {
+		return new Hand(this.cards().slice());
+	}
 }
